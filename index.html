@@ -28,10 +28,20 @@ h2{font-size:clamp(2rem,6vw,3.5rem);letter-spacing:-.04em;margin:12px 0 18px}
 .message{font-size:1.08rem;line-height:1.9;color:#f2eaf5}.sign{margin-top:25px;color:var(--gold);font-weight:750}
 .hidden-message{display:none;margin-top:22px;padding:20px;border-radius:18px;background:#ff8fbd15;border:1px solid #ff8fbd45;line-height:1.8}
 .hidden-message.show{display:block;animation:pop .5s ease}
+.wishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:25px}
+.wish-card{padding:20px;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff20;line-height:1.65;color:#eee5f2}
+.wish-card b{display:block;color:var(--gold);font-size:1.02rem;margin-bottom:6px}
+.choco-wrap{text-align:center;margin-top:25px}
+.choco-box{width:min(270px,75vw);height:190px;margin:24px auto 18px;position:relative;border-radius:20px;background:linear-gradient(145deg,#6a342c,#351b27);border:5px solid #d8a75f;box-shadow:0 18px 40px #0005;display:grid;place-items:center;overflow:hidden}
+.choco-box:before{content:"";position:absolute;width:48px;height:100%;background:linear-gradient(90deg,#e9c477,#fff0bd,#bd8742);left:calc(50% - 24px);opacity:.95}
+.choco-box:after{content:"";position:absolute;height:42px;width:100%;background:linear-gradient(#e9c477,#fff0bd,#bd8742);top:calc(50% - 21px);opacity:.95}
+.choco-label{position:relative;z-index:1;background:#512633;color:#ffe6a8;border:2px solid #e6c17c;padding:12px 18px;border-radius:10px;font-weight:900;letter-spacing:.08em;box-shadow:0 4px 12px #0005}
+.choco-reveal{display:none;margin:18px auto 0;max-width:520px;padding:20px;border-radius:18px;background:#ffffff10;border:1px solid #d8a75f;line-height:1.8}
+.choco-reveal.show{display:block;animation:pop .5s ease}
+@media(max-width:650px){.story,.wishes{grid-template-columns:1fr}.hero{min-height:92svh}}
 footer{text-align:center;padding:35px 20px 55px;color:#bdb2ca;font-size:.9rem}
 .heart{color:var(--pink)}.confetti{position:fixed;top:-20px;width:8px;height:13px;z-index:5;pointer-events:none;animation:fall 3.4s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(max-width:650px){.story{grid-template-columns:1fr}.hero{min-height:92svh}}
 </style>
 </head>
 <body>
@@ -69,6 +79,34 @@ footer{text-align:center;padding:35px 20px 55px;color:#bdb2ca;font-size:.9rem}
     <div class="hidden-message" id="wish">May your year be as bright as your smile, as exciting as a new beginning, and filled with people and moments that make you truly happy. Happy New Year, Umra! 🥳🌟</div>
   </div>
 </section>
+
+<section>
+  <div class="eyebrow">A pocketful of good wishes</div>
+  <h2>So many wishes for you, Umra! 🌷</h2>
+  <p class="subtitle" style="text-align:left;margin:0">A new year means 365 fresh chances to smile, learn, laugh and make lovely memories. Here are a few wishes from Prashoon.</p>
+  <div class="wishes">
+    <article class="wish-card"><b>🌟 Happiness</b>May you find a reason to smile every single day, even in the little things.</article>
+    <article class="wish-card"><b>🎯 Dreams come true</b>May every goal you work hard for bring you closer to the future you imagine.</article>
+    <article class="wish-card"><b>📚 Growth & success</b>May you keep learning, growing and achieving wonderful things in life.</article>
+    <article class="wish-card"><b>💪 Strength</b>Whenever life gets difficult, may you find the courage and confidence to get through it.</article>
+    <article class="wish-card"><b>😂 Unlimited laughter</b>May we never run out of silly jokes, random conversations and reasons to laugh.</article>
+    <article class="wish-card"><b>☕ More memories</b>May there be many more office stories, fun moments and unforgettable memories ahead.</article>
+    <article class="wish-card"><b>🫶 Good people</b>May you always be surrounded by kind people who respect, support and appreciate you.</article>
+    <article class="wish-card"><b>🍀 Good luck</b>May good opportunities find you, and may this year bring you more than you hoped for.</article>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">A little treat, just for you</div>
+  <h2>There's chocolate for you! 🍫🎁</h2>
+  <div class="card choco-wrap">
+    <p class="message">Because every celebration deserves something sweet. Here's a little virtual chocolate gift to make your New Year surprise even sweeter!</p>
+    <div class="choco-box" aria-label="Wrapped chocolate gift box"><div class="choco-label">A SWEET SURPRISE 🍫</div></div>
+    <button onclick="openChocolate()">Unwrap your chocolate 🎀</button>
+    <div class="choco-reveal" id="choco">🍫 Surprise, Umra! Sending you a big virtual box of chocolates. May your year be full of sweet moments, happy surprises and lots of reasons to smile!<br><strong>— Prashoon</strong></div>
+  </div>
+</section>
+
 <footer>Made with good wishes by <strong>Prashoon Panday</strong> <span class="heart">♥</span><br><span style="display:inline-block;margin-top:8px">Here's to a fresh year and a beautiful friendship.</span></footer>
 </main>
 <script>
@@ -77,6 +115,7 @@ function celebrate(){
   document.querySelector('button').textContent='Wishing you an amazing year! 🎉';
 }
 function reveal(){document.getElementById('wish').classList.toggle('show');celebrate()}
+function openChocolate(){document.getElementById('choco').classList.toggle('show');celebrate()}
 </script>
 </body>
 </html>
